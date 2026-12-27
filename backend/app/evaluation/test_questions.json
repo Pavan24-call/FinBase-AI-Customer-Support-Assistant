@@ -1,0 +1,282 @@
+[
+  {
+    "id": "Q01",
+    "type": "direct_factual",
+    "question": "What is the minimum and maximum deposit amount for a FinBase Fixed Deposit?",
+    "expected_answer": "Minimum ₹1,000 up to a maximum of ₹50,00,000 per booking.",
+    "expected_source": "sample_1.pdf",
+    "expected_section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+    "expected_keywords": ["1,000", "50,00,000"],
+    "answerable": true
+  },
+  {
+    "id": "Q02",
+    "type": "numerical",
+    "question": "What is the regular customer FD interest rate for a 1-year to less than 2-year tenure?",
+    "expected_answer": "7.50% p.a. (quarterly compounded).",
+    "expected_source": "sample_1.pdf",
+    "expected_section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+    "expected_keywords": ["7.50%"],
+    "answerable": true
+  },
+  {
+    "id": "Q03",
+    "type": "comparison",
+    "question": "What is the difference between regular and senior citizen FD rates for 1 to less than 2 years?",
+    "expected_answer": "Regular rate is 7.50% p.a.; senior citizens (60+) get an extra 0.50% p.a., i.e., 8.00% p.a.",
+    "expected_source": "sample_1.pdf",
+    "expected_section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+    "expected_keywords": ["7.50", "8.00", "0.50"],
+    "answerable": true
+  },
+  {
+    "id": "Q04",
+    "type": "conditional",
+    "question": "What penalty applies if I break my Fixed Deposit before maturity, including within 7 days?",
+    "expected_answer": "1.00% penalty deducted from the contracted rate for the holding period; zero interest if closed within 7 days.",
+    "expected_source": "sample_1.pdf",
+    "expected_section": "Section 2: Premature Liquidation and Penalties",
+    "expected_keywords": ["1.00%", "7 days"],
+    "answerable": true
+  },
+  {
+    "id": "Q05",
+    "type": "direct_factual",
+    "question": "Does FinBase offer cryptocurrency trading like Bitcoin or Ethereum?",
+    "expected_answer": "No. FinBase explicitly does NOT provide cryptocurrency trading, Bitcoin/Ethereum wallets, or virtual digital asset exchange facilities.",
+    "expected_source": "sample_1.pdf",
+    "expected_section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
+    "expected_keywords": ["not"],
+    "answerable": true
+  },
+  {
+    "id": "Q06",
+    "type": "numerical",
+    "question": "What is the minimum amount to start a Mutual Fund SIP or buy 24K digital gold?",
+    "expected_answer": "Minimum SIP is ₹100 per month (0% commission); minimum 24K digital gold purchase is ₹10.",
+    "expected_source": "sample_1.pdf",
+    "expected_section": "Section 4: FinBase Wealth — Mutual Funds & SIP",
+    "expected_keywords": ["100", "10"],
+    "answerable": true
+  },
+  {
+    "id": "Q07",
+    "type": "direct_factual",
+    "question": "What is the standard daily UPI transaction limit and transaction count limit?",
+    "expected_answer": "Up to ₹1,00,000 per calendar day and a maximum of 20 outbound transactions per rolling 24-hour window.",
+    "expected_source": "sample_2.pdf",
+    "expected_section": "Section 1: UPI Limits and 24-Hour Security Cooling Period",
+    "expected_keywords": ["1,00,000", "20"],
+    "answerable": true
+  },
+  {
+    "id": "Q08",
+    "type": "conditional",
+    "question": "What are the UPI limits during the first 24 hours after resetting my PIN?",
+    "expected_answer": "Outward UPI payments are restricted to ₹5,000 cumulative for the first 24 hours; full ₹1,00,000 unlocks after 24 hours.",
+    "expected_source": "sample_2.pdf",
+    "expected_section": "Section 1: UPI Limits and 24-Hour Security Cooling Period",
+    "expected_keywords": ["5,000", "24"],
+    "answerable": true
+  },
+  {
+    "id": "Q09",
+    "type": "paraphrased",
+    "question": "How long before a failed UPI payment is returned to my account and what if it is delayed?",
+    "expected_answer": "Auto-reversal within T+2 business days; ₹100 per calendar day delay compensation beyond T+2.",
+    "expected_source": "sample_2.pdf",
+    "expected_section": "Section 2: Failed Transactions and Auto-Reversal Turnaround Time (TAT)",
+    "expected_keywords": ["T+2", "100"],
+    "answerable": true
+  },
+  {
+    "id": "Q10",
+    "type": "direct_factual",
+    "question": "When do I get provisional credit for a disputed merchant transaction?",
+    "expected_answer": "Within 7 working/business days for eligible merchant disputes raised within 3 calendar days.",
+    "expected_source": "sample_2.pdf",
+    "expected_section": "Section 3: Merchant Disputes, Chargebacks, and Provisional Credit",
+    "expected_keywords": ["7"],
+    "answerable": true
+  },
+  {
+    "id": "Q11",
+    "type": "direct_factual",
+    "question": "What are the annual fee and cashback rate for the FinBase Neo Credit Card?",
+    "expected_answer": "Lifetime free (zero joining fee, zero annual fee) with flat 1.0% cashback on eligible retail POS and online transactions.",
+    "expected_source": "sample_3.pdf",
+    "expected_section": "1.1 FinBase Neo Credit Card (Lifetime Free)",
+    "expected_keywords": ["zero", "1.0%"],
+    "answerable": true
+  },
+  {
+    "id": "Q12",
+    "type": "numerical",
+    "question": "What is the annual fee and foreign currency markup on the FinBase Luxe Credit Card?",
+    "expected_answer": "₹999 + 18% GST (waived above ₹1,20,000 annual spend) and 1.50% foreign currency markup.",
+    "expected_source": "sample_3.pdf",
+    "expected_section": "1.2 FinBase Luxe Credit Card (Lifestyle & Travel)",
+    "expected_keywords": ["999", "1.50%"],
+    "answerable": true
+  },
+  {
+    "id": "Q13",
+    "type": "numerical",
+    "question": "What is the monthly finance charge and APR on unpaid credit card balances?",
+    "expected_answer": "3.49% per month (41.88% per annum).",
+    "expected_source": "sample_3.pdf",
+    "expected_section": "3.3 Finance Charges and Annual Percentage Rate (APR)",
+    "expected_keywords": ["3.49%", "41.88%"],
+    "answerable": true
+  },
+  {
+    "id": "Q14",
+    "type": "direct_factual",
+    "question": "What is the airport lounge benefit on the FinBase Metal Credit Card?",
+    "expected_answer": "Unlimited complimentary domestic lounge access plus 4 complimentary international lounge visits per calendar year via Priority Pass.",
+    "expected_source": "sample_3.pdf",
+    "expected_section": "1.3 FinBase Metal Credit Card (Ultra-Premium)",
+    "expected_keywords": ["unlimited", "4"],
+    "answerable": true
+  },
+  {
+    "id": "Q15",
+    "type": "direct_factual",
+    "question": "Is the FinBase Digital Savings Account a zero balance account?",
+    "expected_answer": "Yes, 100% zero-balance with no Minimum Average Balance (MAB) requirement and zero penalty.",
+    "expected_source": "sample_4.pdf",
+    "expected_section": "Section 1: Account Features and Minimum Balance Terms",
+    "expected_keywords": ["zero"],
+    "answerable": true
+  },
+  {
+    "id": "Q16",
+    "type": "numerical",
+    "question": "What are the savings account interest rate slabs?",
+    "expected_answer": "3.50% p.a. up to ₹1,00,000; 6.00% p.a. above ₹1,00,000 up to ₹10,00,000; 7.00% p.a. above ₹10,00,000.",
+    "expected_source": "sample_4.pdf",
+    "expected_section": "Section 2: Tiered Savings Account Interest Rate Slabs",
+    "expected_keywords": ["3.50%", "6.00%", "7.00%"],
+    "answerable": true
+  },
+  {
+    "id": "Q17",
+    "type": "direct_factual",
+    "question": "How many free ATM withdrawals do I get per month and what is the fee after that?",
+    "expected_answer": "5 free at partner ATMs, 3 free at non-partner metro ATMs (5 non-metro); ₹21 + 18% GST per withdrawal after.",
+    "expected_source": "sample_4.pdf",
+    "expected_section": "Section 3: Electronic Fund Transfer Limits & Charges",
+    "expected_keywords": ["5", "21"],
+    "answerable": true
+  },
+  {
+    "id": "Q18",
+    "type": "conditional",
+    "question": "What is the foreclosure charge if I close my personal loan within 18 months?",
+    "expected_answer": "3% of the outstanding principal plus 18% GST (for closure before completing 24 months).",
+    "expected_source": "sample_5.pdf",
+    "expected_section": "Section 6.2: Foreclosure Charges & Rules",
+    "expected_keywords": ["3%", "18%"],
+    "answerable": true
+  },
+  {
+    "id": "Q19",
+    "type": "conditional",
+    "question": "What is the foreclosure charge after 24 months, and can I close my loan within 3 months?",
+    "expected_answer": "After 24 months: 1.5% of outstanding principal plus 18% GST. Full foreclosure is strictly not permitted within the first 6 months.",
+    "expected_source": "sample_5.pdf",
+    "expected_section": "Section 6.2: Foreclosure Charges & Rules",
+    "expected_keywords": ["1.5%", "6 months"],
+    "answerable": true
+  },
+  {
+    "id": "Q20",
+    "type": "numerical",
+    "question": "What is the minimum CIBIL score, age, and salaried income required for a personal loan?",
+    "expected_answer": "Minimum CIBIL/Experian 720, age 21 to 58 (60 at maturity), minimum net monthly salary ₹25,000.",
+    "expected_source": "sample_5.pdf",
+    "expected_section": "2.3 Bureau Credit Score and Repayment History",
+    "expected_keywords": ["720"],
+    "answerable": true
+  },
+  {
+    "id": "Q21",
+    "type": "numerical",
+    "question": "What is the personal loan processing fee?",
+    "expected_answer": "1.5% of the sanctioned loan amount (Min ₹1,000, Max ₹15,000) plus 18% GST.",
+    "expected_source": "sample_5.pdf",
+    "expected_section": "4.2 Upfront Processing Charges",
+    "expected_keywords": ["1.5%", "1,000", "15,000", "18%"],
+    "answerable": true
+  },
+  {
+    "id": "Q22",
+    "type": "direct_factual",
+    "question": "What Officially Valid Documents (OVDs) are accepted for KYC?",
+    "expected_answer": "Aadhaar Card, PAN Card, Indian Passport, Driving License, and Voter ID Card.",
+    "expected_source": "sample_6.pdf",
+    "expected_section": "Section 2: Officially Valid Documents (OVD) Accepted",
+    "expected_keywords": ["Aadhaar", "PAN", "Passport", "Driving License", "Voter ID"],
+    "answerable": true
+  },
+  {
+    "id": "Q23",
+    "type": "multi_condition",
+    "question": "What are the requirements and operating hours for Video KYC?",
+    "expected_answer": "Mon-Sat 9:00 AM to 8:00 PM IST; original physical PAN card, blank white paper and blue/black pen, high-speed internet, camera/mic, and GPS enabled in India.",
+    "expected_source": "sample_6.pdf",
+    "expected_section": "Section 3: Video KYC Process, Timings, and Prerequisites",
+    "expected_keywords": ["PAN", "9:00 AM", "8:00 PM", "GPS"],
+    "answerable": true
+  },
+  {
+    "id": "Q24",
+    "type": "direct_factual",
+    "question": "What is the fraud liability policy if I report unauthorized transactions within 3 days versus 4 to 7 days?",
+    "expected_answer": "Zero Liability (100% refund) within 3 calendar days; liability capped at ₹5,000 (or transaction value, whichever is lower) if reported in 4 to 7 calendar days.",
+    "expected_source": "sample_6.pdf",
+    "expected_section": "Section 5: Electronic Fraud & Zero Liability Policy",
+    "expected_keywords": ["zero liability", "5,000"],
+    "answerable": true
+  },
+  {
+    "id": "Q25",
+    "type": "unanswerable",
+    "question": "Does FinBase provide a home loan with a 30-year tenure?",
+    "expected_answer": "Abstain — home loans are not covered in the provided knowledge base.",
+    "expected_source": "",
+    "expected_section": "",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "Q26",
+    "type": "unanswerable",
+    "question": "What is FinBase's current share price on the stock exchange?",
+    "expected_answer": "Abstain — stock prices are not in the knowledge base.",
+    "expected_source": "",
+    "expected_section": "",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "Q27",
+    "type": "unanswerable",
+    "question": "What are the interest rates on a FinBase car loan?",
+    "expected_answer": "Abstain — car loans are not covered in the knowledge base.",
+    "expected_source": "",
+    "expected_section": "",
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "Q28",
+    "type": "unanswerable",
+    "question": "Does FinBase offer overseas travel health insurance?",
+    "expected_answer": "Abstain — travel health insurance is not covered in the knowledge base.",
+    "expected_source": "",
+    "expected_section": "",
+    "expected_keywords": [],
+    "answerable": false
+  }
+]
