@@ -1,15 +1,17 @@
-"""ChromaDB wrapper for storing and searching document embeddings locally."""
+"""Lightweight persistent vector store backed by NumPy and JSON (fits in 512 MB RAM)."""
 
+import json
+import threading
 from pathlib import Path
-from typing import List, Dict, Any, Optional
+from typing import Any, Dict, List, Optional
 
-import chromadb
+import numpy as np
 
-from app.config import VECTOR_DB_PATH, COLLECTION_NAME
+from app.config import COLLECTION_NAME, VECTOR_DB_PATH
 
 
 class VectorStore:
-    """Persistent ChromaDB collection with simple hash-based duplicate avoidance."""
+    """Stores normalized embeddings in vectors.npy and chunk metadata in records.json."""
 
     def __init__(
         self,
@@ -20,48 +22,110 @@ class VectorStore:
         self.persist_dir.mkdir(parents=True, exist_ok=True)
         self.collection_name = collection_name
 
-        self.client = chromadb.PersistentClient(path=str(self.persist_dir))
-        self.collection = self.client.get_or_create_collection(
-            name=self.collection_name,
-            metadata={"hnsw:space": "cosine"},
-        )
+        self.vectors_path = self.persist_dir / "vectors.npy"
+        self.records_path = self.persist_dir / "records.json"
+        self._lock = threading.Lock()
+
+        self._records: List[Dict[str, Any]] = []
+        self._vectors: Optional[np.ndarray] = None
+        self._load()
+
+    def _load(self) -> None:
+        """Load saved records and embedding matrix from disk if they exist."""
+        if self.records_path.is_file() and self.vectors_path.is_file():
+            with open(self.records_path, "r", encoding="utf-8") as f:
+                self._records = json.load(f)
+            self._vectors = np.load(self.vectors_path).astype(np.float32)
+            if len(self._records) != len(self._vectors):
+                self._records = []
+                self._vectors = None
+        else:
+            self._records = []
+            self._vectors = None
+
+    def _save(self) -> None:
+        """Persist current records and normalized vectors to disk."""
+        with open(self.records_path, "w", encoding="utf-8") as f:
+            json.dump(self._records, f, ensure_ascii=False)
+        if self._vectors is not None and len(self._vectors) > 0:
+            np.save(self.vectors_path, self._vectors.astype(np.float32))
+        elif self.vectors_path.is_file():
+            self.vectors_path.unlink()
 
     def count(self) -> int:
         """Return total number of stored chunks."""
-        return self.collection.count()
+        return len(self._records)
 
     def get_indexed_hash(self, source: str) -> Optional[str]:
         """Return the stored file hash for a PDF if it has already been indexed."""
-        result = self.collection.get(
-            where={"source": source},
-            include=["metadatas"],
-            limit=1,
-        )
-        metadatas = result.get("metadatas") or []
-        if metadatas and isinstance(metadatas[0], dict):
-            return metadatas[0].get("file_hash") or None
+        for rec in self._records:
+            meta = rec.get("metadata") or {}
+            if meta.get("source") == source:
+                return meta.get("file_hash") or None
         return None
 
     def delete_document(self, source: str) -> None:
         """Remove all existing chunks belonging to a PDF before re-indexing."""
-        self.collection.delete(where={"source": source})
+        with self._lock:
+            keep_indices = [
+                i
+                for i, rec in enumerate(self._records)
+                if (rec.get("metadata") or {}).get("source") != source
+            ]
+            if len(keep_indices) == len(self._records):
+                return
 
-    def add_chunks(self, chunks: List[Dict[str, Any]], embeddings: List[List[float]]) -> None:
-        """Insert chunks and their embeddings in small batches."""
+            self._records = [self._records[i] for i in keep_indices]
+            if self._vectors is not None and keep_indices:
+                self._vectors = self._vectors[keep_indices]
+            else:
+                self._vectors = None
+            self._save()
+
+    def add_chunks(
+        self, chunks: List[Dict[str, Any]], embeddings: List[List[float]]
+    ) -> None:
+        """Insert or update chunks and their normalized embeddings."""
         if not chunks:
             return
+        if len(chunks) != len(embeddings):
+            raise ValueError("chunks and embeddings must have the same length")
 
-        batch_size = 100
-        for start in range(0, len(chunks), batch_size):
-            batch_chunks = chunks[start : start + batch_size]
-            batch_embeddings = embeddings[start : start + batch_size]
+        new_matrix = np.asarray(embeddings, dtype=np.float32)
+        # Ensure rows are unit-normalized for cosine similarity via dot product
+        norms = np.linalg.norm(new_matrix, axis=1, keepdims=True)
+        norms[norms == 0] = 1.0
+        new_matrix = new_matrix / norms
 
-            self.collection.upsert(
-                ids=[c["id"] for c in batch_chunks],
-                documents=[c["text"] for c in batch_chunks],
-                embeddings=batch_embeddings,
-                metadatas=[c["metadata"] for c in batch_chunks],
-            )
+        with self._lock:
+            id_to_index = {rec["id"]: idx for idx, rec in enumerate(self._records)}
+            append_records: List[Dict[str, Any]] = []
+            append_vectors: List[np.ndarray] = []
+
+            for chunk, vec in zip(chunks, new_matrix):
+                record = {
+                    "id": chunk["id"],
+                    "text": chunk["text"],
+                    "metadata": chunk["metadata"],
+                }
+                if chunk["id"] in id_to_index:
+                    idx = id_to_index[chunk["id"]]
+                    self._records[idx] = record
+                    if self._vectors is not None:
+                        self._vectors[idx] = vec
+                else:
+                    append_records.append(record)
+                    append_vectors.append(vec)
+
+            if append_records:
+                self._records.extend(append_records)
+                added = np.vstack(append_vectors).astype(np.float32)
+                if self._vectors is None or len(self._vectors) == 0:
+                    self._vectors = added
+                else:
+                    self._vectors = np.vstack([self._vectors, added])
+
+            self._save()
 
     def search(
         self,
@@ -70,36 +134,45 @@ class VectorStore:
         category_filter: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         """Run a cosine similarity search and return matches with distance scores."""
-        if self.count() == 0:
+        if not self._records or self._vectors is None:
             return []
 
-        query_kwargs: Dict[str, Any] = {
-            "query_embeddings": [query_embedding],
-            "n_results": min(top_k, self.count()),
-            "include": ["documents", "metadatas", "distances"],
-        }
         if category_filter:
-            query_kwargs["where"] = {"category": category_filter}
+            candidate_indices = [
+                i
+                for i, rec in enumerate(self._records)
+                if (rec.get("metadata") or {}).get("category") == category_filter
+            ]
+        else:
+            candidate_indices = list(range(len(self._records)))
 
-        results = self.collection.query(**query_kwargs)
+        if not candidate_indices:
+            return []
 
-        documents = (results.get("documents") or [[]])[0]
-        metadatas = (results.get("metadatas") or [[]])[0]
-        distances = (results.get("distances") or [[]])[0]
-        ids = (results.get("ids") or [[]])[0]
+        q_vec = np.asarray(query_embedding, dtype=np.float32)
+        q_norm = float(np.linalg.norm(q_vec))
+        if q_norm > 0.0:
+            q_vec = q_vec / q_norm
+
+        matrix = self._vectors[candidate_indices]
+        similarities = matrix @ q_vec
+
+        k = min(top_k, len(candidate_indices))
+        top_local = np.argsort(similarities)[::-1][:k]
 
         matches: List[Dict[str, Any]] = []
-        for idx, doc_text in enumerate(documents):
-            distance = float(distances[idx])
-            # Convert cosine distance (0..2) into a friendlier 0..1 similarity score
-            similarity = max(0.0, min(1.0, 1.0 - distance))
+        for local_idx in top_local:
+            global_idx = candidate_indices[int(local_idx)]
+            rec = self._records[global_idx]
+            similarity = float(similarities[int(local_idx)])
+            distance = max(0.0, min(2.0, 1.0 - similarity))
             matches.append(
                 {
-                    "id": ids[idx],
-                    "text": doc_text,
-                    "metadata": metadatas[idx] or {},
+                    "id": rec["id"],
+                    "text": rec["text"],
+                    "metadata": rec.get("metadata") or {},
                     "distance": round(distance, 4),
-                    "score": round(similarity, 4),
+                    "score": round(max(0.0, min(1.0, similarity)), 4),
                 }
             )
 

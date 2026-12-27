@@ -72,7 +72,7 @@ def main():
         print(f"  -> Indexed {len(chunks)} chunks from {pdf_path.name}")
 
     print("-" * 50)
-    print(f"Done! New chunks added: {total_added} | Total chunks in ChromaDB: {store.count()}")
+    print(f"Done! New chunks added: {total_added} | Total chunks in vector store: {store.count()}")
 
 
 if __name__ == "__main__":

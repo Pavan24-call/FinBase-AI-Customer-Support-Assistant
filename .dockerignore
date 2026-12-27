@@ -15,9 +15,9 @@ backend/.venv/
 frontend/node_modules/
 frontend/dist/
 
-# Rebuilt cleanly inside the Docker image during `python ingest.py`
-backend/vector_store/*
-!backend/vector_store/.gitkeep
+# Keep pre-indexed vectors.npy and records.json so Render starts instantly without build-time API keys
+backend/vector_store/chroma.sqlite3
+backend/vector_store/*/
 
 backend/app/evaluation/eval_results.json
 tests/

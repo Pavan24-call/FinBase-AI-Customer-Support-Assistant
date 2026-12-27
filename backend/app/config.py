@@ -38,16 +38,17 @@ DATA_DIR = _resolve_path("DATA_DIR", "./data")
 VECTOR_DB_PATH = _resolve_path("VECTOR_DB_PATH", "./vector_store")
 COLLECTION_NAME = os.getenv("COLLECTION_NAME", "finbase_knowledge_base")
 
-# Chunking and embeddings
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
+# Chunking and embeddings (uses Gemini Embeddings API so memory stays under 100 MB)
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "gemini-embedding-001")
+EMBEDDING_DIM = int(os.getenv("EMBEDDING_DIM", "768"))
 CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "700"))
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "100"))
 
 # Retrieval settings
 TOP_K = int(os.getenv("TOP_K", "4"))
-# Chroma cosine distance: 0 means exact match, 1 means orthogonal.
+# Cosine distance: 0 means exact match, 1 means orthogonal.
 # Chunks with distance above this value are treated as not relevant enough.
-MAX_DISTANCE_THRESHOLD = float(os.getenv("MAX_DISTANCE_THRESHOLD", "0.52"))
+MAX_DISTANCE_THRESHOLD = float(os.getenv("MAX_DISTANCE_THRESHOLD", "0.32"))
 
 # LLM settings (supports either GEMINI_API_KEY or LLM_API_KEY)
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY") or os.getenv("LLM_API_KEY", "")

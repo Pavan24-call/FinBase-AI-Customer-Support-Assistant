@@ -12,9 +12,12 @@ __pycache__/
 backend/.env
 frontend/.env
 
-# Local vector database (rebuilt from PDFs via ingest.py)
-backend/vector_store/*
+# Old local ChromaDB files (keep lightweight vectors.npy + records.json for zero-RAM deploy)
+backend/vector_store/chroma.sqlite3
+backend/vector_store/*/
 !backend/vector_store/.gitkeep
+!backend/vector_store/vectors.npy
+!backend/vector_store/records.json
 
 # Evaluation output
 backend/app/evaluation/eval_results.json

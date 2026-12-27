@@ -59,3 +59,36 @@ def test_rewrite_follow_up_query():
     rewritten = rewrite_follow_up_query("What about senior citizens?", history)
     assert "fixed deposit" in rewritten.lower()
     assert "senior citizens" in rewritten.lower()
+
+
+def test_numpy_vector_store_save_load_filter_and_delete(tmp_path):
+    from app.services.vector_store import VectorStore
+
+    store = VectorStore(persist_dir=tmp_path)
+    chunks = [
+        {
+            "id": "c1",
+            "text": "Personal loan foreclosure charge is 3%.",
+            "metadata": {"source": "sample_5.pdf", "category": "personal_loans", "file_hash": "h1"},
+        },
+        {
+            "id": "c2",
+            "text": "Minimum FD deposit is ₹1,000.",
+            "metadata": {"source": "sample_1.pdf", "category": "fixed_deposits_wealth", "file_hash": "h2"},
+        },
+    ]
+    embeddings = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]]
+    store.add_chunks(chunks, embeddings)
+
+    reloaded = VectorStore(persist_dir=tmp_path)
+    assert reloaded.count() == 2
+    assert reloaded.get_indexed_hash("sample_5.pdf") == "h1"
+
+    hits = reloaded.search([0.9, 0.1, 0.0], top_k=2, category_filter="personal_loans")
+    assert len(hits) == 1
+    assert hits[0]["id"] == "c1"
+    assert hits[0]["score"] > 0.9
+
+    reloaded.delete_document("sample_5.pdf")
+    assert reloaded.count() == 1
+    assert reloaded.get_indexed_hash("sample_5.pdf") is None

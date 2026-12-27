@@ -12,7 +12,6 @@ from fastapi.staticfiles import StaticFiles
 
 from app.config import ALLOWED_ORIGINS
 from app.routes.chat import router as chat_router
-from app.services.embeddings import get_embedding_model
 from app.services.retriever import get_vector_store
 
 logging.basicConfig(
@@ -29,11 +28,10 @@ FRONTEND_DIST = Path(__file__).resolve().parent.parent.parent / "frontend" / "di
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Warm up the embedding model and ChromaDB once so the first user query is fast."""
+    """Load the persisted vector store once at startup."""
     try:
-        get_vector_store()
-        get_embedding_model()
-        logger.info("Embedding model and vector store warmed up.")
+        store = get_vector_store()
+        logger.info("Vector store loaded (%d chunks).", store.count())
     except Exception as exc:
         logger.warning("Startup warmup skipped: %s", exc)
     yield
