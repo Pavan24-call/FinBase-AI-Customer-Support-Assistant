@@ -1,0 +1,23 @@
+.git/
+.gitignore
+.pytest_cache/
+**/__pycache__/
+**/*.pyc
+
+# Secrets (never bake API keys into a Docker image)
+.env
+backend/.env
+frontend/.env
+
+# Local virtualenvs and build artifacts
+backend/venv/
+backend/.venv/
+frontend/node_modules/
+frontend/dist/
+
+# Rebuilt cleanly inside the Docker image during `python ingest.py`
+backend/vector_store/*
+!backend/vector_store/.gitkeep
+
+backend/app/evaluation/eval_results.json
+tests/
