@@ -15,9 +15,10 @@ backend/.venv/
 frontend/node_modules/
 frontend/dist/
 
-# Keep pre-indexed vectors.npy and records.json so Render starts instantly without build-time API keys
+# Keep pre-indexed vectors.npy and records.json; ignore only old local ChromaDB sqlite file
 backend/vector_store/chroma.sqlite3
-backend/vector_store/*/
+!backend/vector_store/vectors.npy
+!backend/vector_store/records.json
 
 backend/app/evaluation/eval_results.json
 tests/

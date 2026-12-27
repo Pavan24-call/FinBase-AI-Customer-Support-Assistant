@@ -203,10 +203,11 @@ Previous `all-MiniLM-L6-v2` + ChromaDB end-to-end benchmark (`gemini-3.5-flash-l
 **Unit & API tests (`pytest`)**: **15 / 15 passed** (includes `VectorStore` save/load/filter/delete test).
 
 ## 22. Deployment URL
-- Frontend: _Add deployed Vercel/Netlify URL here_
-- Backend API: _Add deployed Render/cloud URL here_
+- **Public Live App (Frontend + Backend API):** https://finbase-ai-customer-support.onrender.com
+- **API Docs (Swagger):** https://finbase-ai-customer-support.onrender.com/docs
+- **Health Check:** https://finbase-ai-customer-support.onrender.com/api/health
 
-> Note: On hosts with temporary disks, run `python ingest.py` during startup/build or mount a persistent disk for `backend/vector_store/`.
+> Deployed as a single Docker container on **Render Free (512 MB RAM)** using [render.yaml](./render.yaml) and [Dockerfile](./Dockerfile). Pre-indexed `vectors.npy` and `records.json` are included so startup takes under 1 second.
 
 ## 23. Limitations
 - Conversation memory is stored in RAM and resets when the backend restarts.
