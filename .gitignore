@@ -1,0 +1,31 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Environment variables & secrets
+.env
+backend/.env
+frontend/.env
+
+# Local vector database (rebuilt from PDFs via ingest.py)
+backend/vector_store/*
+!backend/vector_store/.gitkeep
+
+# Evaluation output
+backend/app/evaluation/eval_results.json
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
